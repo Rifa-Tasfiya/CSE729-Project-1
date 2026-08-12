@@ -52,7 +52,6 @@ class LightTransaction():
             tx.to= random.choice (p.NODES).id
             tx.size= random.expovariate(1/p.Tsize)
             tx.fee= random.expovariate(1/p.Tfee)
-            tx.timestamp = i   # <<< ADDED: arrival order, used for FIFO
 
             pool += [tx]
 
@@ -68,9 +67,7 @@ class LightTransaction():
         pool= LightTransaction.pending_transactions
 
         # ---------- TRANSACTION ORDERING TOGGLE ----------
-        if p.Tordering == "FIFO":
-            pool = sorted(pool, key=lambda x: x.timestamp)
-        else:
+        if p.Tordering == "Fee-Priority":
             pool = sorted(pool, key=lambda x: x.fee, reverse=True)
         # -------------------------------------------------
         
@@ -94,8 +91,7 @@ class LightTransaction():
         print(f"  Pending pool size         : {len(pool)} transactions")
         print("  First 10 transactions selected for the block:")
         for idx, tx in enumerate(pool[:10]):
-            print(f"    TX {idx+1}: ID={tx.id}  Fee={tx.fee:.8f}  "
-                  f"Size={tx.size:.6f} MB  Timestamp={tx.timestamp}")
+            print(f"    TX {idx+1}: ID={tx.id}  Fee={tx.fee:.8f}  " f"Size={tx.size:.6f} MB")
         print("=" * 60)
 
 class FullTransaction():

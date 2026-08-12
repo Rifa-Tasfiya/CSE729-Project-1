@@ -55,7 +55,7 @@ class InputsConfig:
         Tdelay = 5.1
         Tfee = 0.000062  # The average transaction fee
         Tsize = 0.000546  # The average transaction size  in MB
-        Tordering = "Fee-Priority" # Transaction ordering: "Fee-Priority" or "FIFO" (ADDED FOR TASK 03)
+        Tordering = "FIFO" # Transaction ordering: "Fee-Priority" or "FIFO" (ADDED FOR TASK 03)
 
         ''' Node Parameters '''
         Nn = 21  # the total number of nodes in the network
@@ -85,7 +85,7 @@ class InputsConfig:
             Node(id=20, hashPower=10)]
 
         ''' Simulation Parameters '''
-        simTime = 200000   # the simulation length (in seconds)
+        simTime = 10000   # the simulation length (in seconds)
         Runs = 10  # Number of simulation runs
 
     ''' Input configurations for Ethereum model '''
